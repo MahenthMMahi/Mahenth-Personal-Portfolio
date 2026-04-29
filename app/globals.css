@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f7fb;
+  --foreground: rgba(7, 12, 26, 0.92);
+  --muted-foreground: rgba(7, 12, 26, 0.62);
+
+  --glass: rgba(255, 255, 255, 0.66);
+  --glass-strong: rgba(255, 255, 255, 0.82);
+  --border: rgba(15, 23, 42, 0.12);
+  --shadow: rgba(2, 6, 23, 0.08);
+
+  --accent-from: #6d28d9;
+  --accent-mid: #2563eb;
+  --accent-to: #22d3ee;
+
+  --ring: rgba(109, 40, 217, 0.35);
+
+  --radius: 18px;
+  --font-inter: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-poppins: "Poppins", "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-sora: "Sora", "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-space-grotesk: "Space Grotesk", "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-inter);
+}
+
+html.dark {
+  --background: #050816;
+  --foreground: rgba(255, 255, 255, 0.92);
+  --muted-foreground: rgba(255, 255, 255, 0.66);
+
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-strong: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.12);
+  --shadow: rgba(0, 0, 0, 0.35);
+
+  --ring: rgba(34, 211, 238, 0.25);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted-foreground: var(--muted-foreground);
+  --radius: var(--radius);
+  --font-sans: var(--font-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(1000px 600px at 10% 10%, rgba(109, 40, 217, 0.16), transparent 50%),
+    radial-gradient(850px 560px at 90% 15%, rgba(37, 99, 235, 0.16), transparent 52%),
+    radial-gradient(900px 600px at 40% 95%, rgba(34, 211, 238, 0.12), transparent 52%),
+    var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
+
+::selection {
+  background: rgba(109, 40, 217, 0.25);
+}
+
